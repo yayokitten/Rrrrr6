@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kanto Dex - Offline RBY Pokedex</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8ecae6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1><span class="num">#001-151</span>Kanto Dex</h1>
+  <p>Offline RBY reference · stats · types · abilities · evolutions</p>
+</header>
+
+<nav class="tabs">
+  <select id="navSelect">
+    <option value="dex">Dex</option>
+    <option value="detail">Details</option>
+    <option value="types">Type Chart</option>
+    <option value="dualtypes">Type Groups</option>
+    <option value="moves">Ability Search</option>
+    <option value="games">Games &amp; Gyms</option>
+  </select>
+</nav>
+
+<main>
+  <section id="view-dex" class="view active">
+    <input type="search" id="dexSearch" placeholder="Search by name or number...">
+    <div style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px">
+      <button id="syncBtn" class="back-btn" style="background:var(--accent-deep);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;width:100%" onclick="syncAllMovesets()">Sync All Movesets (one-time, needs internet)</button>
+      <p id="syncStatus" style="color:var(--muted);font-size:0.78rem;margin:6px 0 0">Not synced yet - tap to fetch and save all 151 movesets for offline use.</p>
+    </div>
+    <div class="dex-grid" id="dexGrid"></div>
+  </section>
+
+  <section id="view-detail" class="view">
+    <div class="detail-panel" id="detailPanel">
+      <p style="color:var(--muted)">Select a Pokemon from the Dex tab to see details.</p>
+    </div>
+  </section>
+
+  <section id="view-types" class="view">
+    <p style="color:var(--muted);font-size:0.85rem">Rows = attacking type, columns = defending type. Scroll horizontally.</p>
+    <div id="typeChartWrap"></div>
+  </section>
+
+  <section id="view-dualtypes" class="view">
+    <p style="color:var(--muted);font-size:0.85rem">Every dual-type combination among the 151 Kanto Pokemon, with how many share it.</p>
+    <div id="dualTypeWrap"></div>
+  </section>
+
+  <section id="view-moves" class="view">
+    <input type="search" id="moveSearch" placeholder="Search by ability name...">
+    <div id="moveResults"></div>
+  </section>
+
+  <section id="view-games" class="view">
+    <div id="gamesWrap"></div>
+  </section>
+</main>
+
+<footer>
+  Kanto Dex &middot; built for personal offline use<br>
+  <span class="heart">Cool shoutout to Claude for helping build this ⚡</span>
+</footer>
+
+<script src="types_data.js"></script>
+<script src="pokemon_data.js"></script>
+<script src="extra_data.js"></script>
+<script src="icons.js"></script>
+<script src="moveset.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
